@@ -85,9 +85,9 @@ var TABLES = {
   maillog: ['id','date','to','subject','mode','result']
 };
 var ATT = { dean: 'คณบดี', deputy: 'รองคณบดี', sci: 'หัวหน้าสาขาเภสัชกรรมอุตสาหการ', care: 'หัวหน้าสาขาการบริบาลทางเภสัชกรรม', acad: 'ผู้ช่วยฝ่ายวิชาการและวิชาชีพ', inter: 'ผู้ช่วยฝ่ายต่างประเทศ', research: 'หัวหน้าสถานวิจัย', student: 'ผู้ช่วยฝ่ายกิจการนักศึกษา' };
-/* ผู้ที่ยังเป็นรักษาการแทน: เมื่อได้รับแต่งตั้งแล้ว ลบชื่อย่อออกจากรายการนี้ (หัวหน้าสาขาดำรงตำแหน่งแล้ว) */
+/* ผู้ที่ยังเป็นรักษาการแทน: เมื่อได้รับแต่งตั้งแล้ว ลบชื่อย่อออกจากรายการนี้ (หัวหน้าสาขาและหัวหน้าสถานวิจัยดำรงตำแหน่งแล้ว) */
 var TITLE = { acad: 'ผู้ช่วยคณบดีวิชาการและวิชาชีพ', inter: 'ผู้ช่วยคณบดีกิจการต่างประเทศและประชาสัมพันธ์', student: 'ผู้ช่วยคณบดีกิจการนักศึกษาและศิษย์เก่าสัมพันธ์' };
-var ACTING = ['dean', 'deputy', 'acad', 'inter', 'research', 'student'];
+var ACTING = ['dean', 'deputy', 'acad', 'inter', 'student'];
 function acting(p) { return ACTING.indexOf(p.id) >= 0; }
 function shortRole(p) { return (acting(p) ? 'รก.' : '') + p.role; }
 function fullRole(p) { return acting(p) ? 'รักษาการแทน' + (TITLE[p.id] || ATT[p.id] || p.role) : p.role; }
@@ -397,7 +397,7 @@ function nextSchool(ms, date) {
 </script>
 <script>window.API_URL='https://script.google.com/macros/s/AKfycbxYHuaZO6XxL5QHu4VQZ1XYEGeHjr6fNAieDvZEpF13kg4TDgrEj686A3vXHB-jGD1c/exec'</script>
 <script>{
-const ABOUT={dev:'ผู้ช่วยศาสตราจารย์ ดร.ธนวัฒน์ คงยศ',role:'รักษาการแทนรองคณบดี สำนักวิชาเภสัชศาสตร์',ver:'1.4.1',date:'29 ธันวาคม 2569'};
+const ABOUT={dev:'ผู้ช่วยศาสตราจารย์ ดร.ธนวัฒน์ คงยศ',role:'รักษาการแทนรองคณบดี สำนักวิชาเภสัชศาสตร์',ver:'1.4.2',date:'29 ธันวาคม 2569'};
 const $=i=>document.getElementById(i),G=self.google&&google.script&&google.script.run,API=self.API_URL||'',DEMO=!G&&!API;const setY=y=>{document.querySelectorAll('[data-y]').forEach(e=>e.textContent=y);document.title='ประชุมบริหาร '+y};let S,YR=0,V='home',MID='',tok='',mine=false,saved=true;
 const post=async(fn,a)=>{let r;try{r=await(await fetch(API,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args:a})})).json()}catch(e){throw Error('ติดต่อระบบไม่ได้ กรุณาลองใหม่')}if(r.err)throw Error(r.err);return r.v};
 const call=(fn,...a)=>DEMO?demoCall(fn,...a):API?post(fn,a):new Promise((ok,no)=>G.withSuccessHandler(ok).withFailureHandler(e=>no(new Error(String(e.message||e).replace(/^.*?Error: /,''))))[fn](...a));
